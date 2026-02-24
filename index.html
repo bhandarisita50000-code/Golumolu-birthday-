@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>❤️ Surprise Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle,#ffd6e7,#ff0066);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:700px;
+    padding:40px;
+    border-radius:40px;
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.12);
+    box-shadow:0 0 60px pink;
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+    font-size:50px;
+    text-shadow:0 0 25px pink;
+}
+
+.message{
+    font-size:22px;
+    line-height:2;
+}
+
+/* Heart rain */
+.heart{
+    position:absolute;
+    top:-60px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform: translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform: translateY(110vh) rotate(360deg);
+        opacity:0.2;
+    }
+}
+
+button{
+    margin-top:25px;
+    padding:15px 45px;
+    border:none;
+    border-radius:40px;
+    font-size:19px;
+    background:#ff004c;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 25px pink;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>🌹 Happy Birthday golumolu hippo 👑❤️</h1>
+
+<div class="message">
+My love, this is your secret birthday surprise 😘<br>
+You are my forever dream and my sweetest happiness.<br>
+Click below to start the magical birthday music and heart rain.<br>
+I love you endlessly ❤️
+</div>
+
+<button onclick="startSurprise()">🎵 Start Surprise</button>
+</div>
+
+<audio id="music">
+<source src="https://www.mboxdrive.com/wondering.mp3">
+</audio>
+
+<script>
+function startSurprise(){
+    document.getElementById("music").play();
+    createHearts();
+}
+
+/* Heart rain generator */
+function createHearts(){
+    for(let i=0;i<60;i++){
+        let heart=document.createElement("div");
+        heart.innerHTML="❤";
+        heart.className="heart";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(3+Math.random()*6)+"s";
+        heart.style.fontSize=(15+Math.random()*35)+"px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
